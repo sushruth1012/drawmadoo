@@ -256,6 +256,9 @@ function injectRuntimeStyles() {
       letter-spacing: -0.01em;
       text-decoration: none;
     }
+    [data-theme="dark"] .nav-brand {
+      color: var(--color-text);
+    }
     .nav-brand-logo {
       width: 36px;
       height: 36px;
@@ -362,14 +365,18 @@ function injectRuntimeStyles() {
     .mobile-menu {
       position: fixed;
       inset: 0;
+      width: 100%;
+      max-width: 100vw;
+      box-sizing: border-box;
       z-index: var(--z-modal);
       background: var(--color-surface);
-      padding: var(--space-8);
+      padding: var(--space-5);
       display: flex;
       flex-direction: column;
       transform: translateX(100%);
       transition: transform var(--duration-slow) var(--ease-out);
       overflow-y: auto;
+      overflow-x: hidden;
     }
     .mobile-menu.open {
       transform: translateX(0);
@@ -1722,7 +1729,13 @@ function injectRuntimeStyles() {
       }
     }
     @media (max-width: 768px) {
+      .navbar-inner { gap: 8px; }
+      .nav-brand { font-size: 1.35rem; gap: 8px; flex-shrink: 1; min-width: 0; }
+      .nav-brand-logo { width: 30px; height: 30px; flex-shrink: 0; }
       .nav-links { display: none; }
+      .nav-actions { gap: 6px; flex-shrink: 0; }
+      .nav-action-btn { width: 34px; height: 34px; }
+      #nav-theme-btn, #nav-admin-toggle-btn { display: none; }
       .mobile-menu-toggle { display: flex; }
       .hero-stats-row { grid-template-columns: 1fr 1fr; }
       .newsletter-form { flex-direction: column; }
@@ -1751,7 +1764,8 @@ function renderAnnouncementBar() {
   const ann = DrawmadooData.site?.announcement;
   if (ann && ann.enabled) {
     bar.style.display = 'block';
-    textEl.innerHTML = `<a href="${ann.link || '#'}">${ann.text || ''}</a>`;
+    const annLink = (!ann.link || ann.link === '#') ? 'explore.html' : ann.link;
+    textEl.innerHTML = `<a href="${annLink}">${ann.text || ''}</a>`;
   } else {
     bar.style.display = 'none';
   }
@@ -1779,7 +1793,7 @@ function renderNavbar() {
   navContainer.innerHTML = `
     <div class="container navbar-inner">
       <div style="display: flex; align-items: center; gap: var(--space-4);">
-        <a href="#" class="nav-brand" aria-label="Drawmadoo Home">
+        <a href="index.html" class="nav-brand" aria-label="Drawmadoo Home">
           <div class="nav-brand-logo">${getIcon('logo', '', 34)}</div>
           <span>${site.name}</span>
         </a>
@@ -1802,12 +1816,12 @@ function renderNavbar() {
           ${getIcon(AppState.theme === 'dark' ? 'sun' : 'moon', '', 18)}
         </button>
 
-        <a href="#gallery" id="nav-wishlist-btn" class="nav-action-btn" aria-label="Wishlist">
+        <button type="button" id="nav-wishlist-btn" class="nav-action-btn" aria-label="Wishlist">
           ${getIcon('heart', '', 18)}
           <span class="nav-badge-count" id="wishlist-counter">${AppState.wishlist.length}</span>
-        </a>
+        </button>
 
-        <button id="nav-cart-btn" class="nav-action-btn" aria-label="Shopping Cart">
+        <button type="button" id="nav-cart-btn" class="nav-action-btn" aria-label="Shopping Cart">
           ${getIcon('cart', '', 18)}
           <span class="nav-badge-count" id="cart-counter">0</span>
         </button>
@@ -1841,7 +1855,7 @@ function renderMobileMenu() {
   mobileMenu.innerHTML = `
     <div class="mobile-menu-header">
       <div class="nav-brand">
-        <div class="nav-brand-logo">${getIcon('leaf', '', 20)}</div>
+        <div class="nav-brand-logo">${getIcon('logo', '', 30)}</div>
         <span>${site.name}</span>
       </div>
       <button id="mobile-menu-close-btn" class="btn-icon" aria-label="Close menu">
@@ -1985,16 +1999,27 @@ function renderCategories() {
 
   const targetCategoryNames = ['Portrait', 'Landscape', 'Traditional', 'Abstract', 'Digital Art', 'Sketches'];
   const allCategories = DrawmadooData.categories || [];
+  const categoryFallbacks = {
+    'Portrait': 'https://images.unsplash.com/photo-1544967082-d9d25d867d66?w=400&q=80',
+    'Landscape': 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80',
+    'Traditional': 'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=400&q=80',
+    'Abstract': 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=400&q=80',
+    'Digital Art': 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=80',
+    'Sketches': 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=400&q=80'
+  };
 
   const categories = targetCategoryNames.map(name => {
-    return (
-      allCategories.find(c => c.name.toLowerCase() === name.toLowerCase()) || {
-        id: name.toLowerCase(),
-        name: name,
-        image: 'https://images.unsplash.com/photo-1544967082-d9d25d867d66?w=400&q=80',
-        count: 1200
-      }
+    const match = allCategories.find(c =>
+      c.name.toLowerCase() === name.toLowerCase() ||
+      (name === 'Sketches' && c.name.toLowerCase() === 'pencil')
     );
+    if (match) return { ...match, name };
+    return {
+      id: name.toLowerCase().replace(/\s+/g, '-'),
+      name: name,
+      image: categoryFallbacks[name] || 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=400&q=80',
+      count: 1200
+    };
   });
 
   const cardsHtml = categories
@@ -2067,8 +2092,8 @@ function renderArtists() {
     : `
       <div style="width: 100%; text-align: center; padding: 3rem 1rem; color: var(--color-text-muted);">
         <p style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--color-text-primary); margin-bottom: 0.5rem;">Authentic Artists Joining Soon</p>
-        <p style="font-size: 0.9rem; max-width: 480px; margin: 0 auto 1.5rem;">We verify independent creators. Artists can register and customize their portfolios via Admin.</p>
-        <a href="admin/index.html" class="btn btn-outline btn-sm" style="border-radius: var(--radius-full);">Open Artist Studio</a>
+        <p style="font-size: 0.9rem; max-width: 480px; margin: 0 auto 1.5rem;">We verify independent creators worldwide. Apply to join our curated guild and showcase your original work.</p>
+        <a href="become-artist.html" class="btn btn-outline btn-sm" style="border-radius: var(--radius-full);">Become an Artist</a>
       </div>
     `;
 
@@ -2196,8 +2221,8 @@ function renderFeaturedArtwork() {
       <div style="grid-column: 1 / -1; text-align: center; padding: 3.5rem 1.5rem; background: var(--color-bg-card, #ffffff); border-radius: var(--radius-lg); border: 1px dashed var(--color-border, #e7ded2);">
         <div style="font-size: 2.2rem; margin-bottom: 0.75rem;">🎨</div>
         <p style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--color-text-primary); margin-bottom: 0.5rem;">Curating Original Masterpieces</p>
-        <p style="font-size: 0.9rem; color: var(--color-text-muted); max-width: 440px; margin: 0 auto 1.5rem;">Your gallery is fresh and ready for your own artworks. Upload via Admin to feature them here.</p>
-        <a href="admin/index.html" class="btn btn-primary btn-sm" style="border-radius: var(--radius-full);">Add Artworks in Admin</a>
+        <p style="font-size: 0.9rem; color: var(--color-text-muted); max-width: 440px; margin: 0 auto 1.5rem;">Our curators are preparing the next collection of original, handcrafted pieces for you.</p>
+        <a href="explore.html" class="btn btn-primary btn-sm" style="border-radius: var(--radius-full);">Browse Gallery</a>
       </div>
     `;
 
@@ -2510,7 +2535,7 @@ function renderFooter() {
       </div>
 
       <div class="footer-bottom-bar">
-        <div>${f.copyright || '© 2024 Drawmadoo. All rights reserved.'}</div>
+        <div>${f.copyright || '© 2026 Drawmadoo. All rights reserved.'}</div>
         <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
           ${badgesHtml}
         </div>
@@ -2824,6 +2849,19 @@ function saveSectionFromForm(sectionKey, formData) {
  */
 function initScrollObserver() {
   const elements = document.querySelectorAll('.animate-on-scroll:not(.visible)');
+  if (!elements.length) return;
+
+  const revealVisible = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    elements.forEach(el => {
+      if (el.classList.contains('visible')) return;
+      const rect = el.getBoundingClientRect();
+      // Reveal if in viewport OR already scrolled past via anchor link
+      if (rect.top <= vh + 120) {
+        el.classList.add('visible');
+      }
+    });
+  };
 
   if (!('IntersectionObserver' in window)) {
     elements.forEach(el => el.classList.add('visible'));
@@ -2836,15 +2874,22 @@ function initScrollObserver() {
         if (entry.isIntersecting) {
           setTimeout(() => {
             entry.target.classList.add('visible');
-          }, idx * 70);
+          }, idx * 50);
           obs.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.01, rootMargin: '0px 0px 100px 0px' }
   );
 
   elements.forEach(el => observer.observe(el));
+  window.addEventListener('scroll', revealVisible, { passive: true });
+  window.addEventListener('hashchange', () => setTimeout(revealVisible, 150));
+  revealVisible();
+  // Safety guarantee: never leave any section permanently hidden
+  setTimeout(() => {
+    document.querySelectorAll('.animate-on-scroll:not(.visible)').forEach(el => el.classList.add('visible'));
+  }, 1500);
 }
 
 /**
@@ -3199,6 +3244,17 @@ function initAdminMode() {
   const toggleBtn = document.getElementById('nav-admin-toggle-btn');
 
   window.toggleAdminMode = () => {
+    // Gate CMS editor behind authenticated admin role
+    const isAdmin = window.AuthService && window.AuthService.userRole === 'admin';
+    if (!AppState.adminMode && !isAdmin) {
+      if (window.AuthService && typeof window.AuthService.openModal === 'function') {
+        showToast('Please sign in with an admin account to access the CMS editor.');
+        window.AuthService.openModal('signin');
+      } else {
+        showToast('Admin authentication required.');
+      }
+      return;
+    }
     AppState.adminMode = !AppState.adminMode;
     saveAdminState();
     showToast(AppState.adminMode ? 'Admin Mode Activated (Ctrl+Shift+A)' : 'Admin Mode Deactivated');
@@ -3757,6 +3813,37 @@ function initApp() {
   initCarousel();
   initDarkMode();
   initWishlist();
+  // Wire navbar cart & wishlist buttons
+  const cartBtn = document.getElementById('nav-cart-btn');
+  const cartCounter = document.getElementById('cart-counter');
+  try {
+    const cartItems = JSON.parse(localStorage.getItem('drawmadoo_cart') || '[]');
+    if (cartCounter) cartCounter.textContent = cartItems.length;
+  } catch (e) {}
+  if (cartBtn) {
+    cartBtn.addEventListener('click', () => {
+      const cartItems = JSON.parse(localStorage.getItem('drawmadoo_cart') || '[]');
+      showToast(
+        cartItems.length > 0
+          ? `${cartItems.length} artwork${cartItems.length === 1 ? '' : 's'} in your collection bag.`
+          : 'Your collection bag is empty. Explore original artworks to add one.'
+      );
+      if (cartItems.length === 0) {
+        setTimeout(() => { window.location.href = 'explore.html'; }, 900);
+      }
+    });
+  }
+  const navWishBtn = document.getElementById('nav-wishlist-btn');
+  if (navWishBtn) {
+    navWishBtn.addEventListener('click', () => {
+      const count = AppState.wishlist.length;
+      showToast(
+        count > 0
+          ? `${count} saved masterpiece${count === 1 ? '' : 's'} in your wishlist.`
+          : 'Your wishlist is empty. Tap the heart on any artwork to save it.'
+      );
+    });
+  }
   initQuickView();
   initAdminMode();
   initAdminSidebar();

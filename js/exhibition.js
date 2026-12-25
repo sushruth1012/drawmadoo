@@ -1501,9 +1501,9 @@ class DrawmadooExhibition {
       overlay.innerHTML = `
         <div style="font-size:3.5rem; margin-bottom:1.25rem;">🏛️</div>
         <h2 style="font-family:'Cormorant Garamond', Georgia, serif; font-size:2.4rem; font-weight:500; margin-bottom:0.75rem; color:#fff;">Virtual Art Exhibition</h2>
-        <p style="font-family:'Inter', sans-serif; font-size:1.05rem; color:#a69888; max-width:520px; line-height:1.6; margin-bottom:2rem;">Your gallery halls are clean and ready for your authentic collection. Add original artworks via the Admin CMS to mount and experience them in 3D.</p>
+        <p style="font-family:'Inter', sans-serif; font-size:1.05rem; color:#a69888; max-width:520px; line-height:1.6; margin-bottom:2rem;">Our 3D museum halls are currently being curated with new original works. Visit the gallery soon or browse our marketplace.</p>
         <div style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
-          <a href="admin/index.html" style="background:#c9a46a; color:#0e0d0c; padding:12px 28px; border-radius:999px; text-decoration:none; font-weight:600; font-family:'Inter', sans-serif; box-shadow:0 4px 16px rgba(201,154,66,0.3);">+ Add Artwork in Admin</a>
+          <a href="explore.html" style="background:#c9a46a; color:#0e0d0c; padding:12px 28px; border-radius:999px; text-decoration:none; font-weight:600; font-family:'Inter', sans-serif; box-shadow:0 4px 16px rgba(201,154,66,0.3);">Explore Gallery</a>
           <a href="index.html" style="background:rgba(255,255,255,0.08); color:#f7f4ee; border:1px solid rgba(255,255,255,0.18); padding:12px 28px; border-radius:999px; text-decoration:none; font-family:'Inter', sans-serif;">Return to Home</a>
         </div>
       `;

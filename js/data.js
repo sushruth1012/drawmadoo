@@ -16,7 +16,7 @@ const DrawmadooData = {
     announcement: {
       enabled: true,
       text: '🎨 Free worldwide shipping on orders above ₹15,000',
-      link: '#'
+      link: 'explore.html'
     }
   },
 
@@ -121,46 +121,44 @@ const DrawmadooData = {
       {
         title: 'Explore',
         links: [
-          { text: 'Gallery', href: '#' },
-          { text: 'Collections', href: '#' },
-          { text: 'Artists', href: '#' },
-          { text: 'Custom Art', href: '#' },
-          { text: 'New Arrivals', href: '#' }
+          { text: 'Gallery', href: 'explore.html' },
+          { text: 'Virtual Exhibition', href: 'exhibition.html' },
+          { text: 'Categories', href: '#categories-section' },
+          { text: 'Artists', href: '#artists-section' },
+          { text: 'Custom Art', href: '#custom-artworks-section' }
         ]
       },
       {
         title: 'Support',
         links: [
-          { text: 'FAQs', href: '#' },
-          { text: 'Shipping', href: '#' },
-          { text: 'Returns', href: '#' },
-          { text: 'Size Guide', href: '#' },
-          { text: 'Contact', href: '#' }
+          { text: 'Why Drawmadoo', href: '#why-section' },
+          { text: 'Become an Artist', href: 'become-artist.html' },
+          { text: 'New Arrivals', href: 'explore.html?sort=newest' },
+          { text: 'Contact', href: 'mailto:support@drawmadoo.com' }
         ]
       },
       {
-        title: 'Legal',
+        title: 'Connect',
         links: [
-          { text: 'Privacy Policy', href: '#' },
-          { text: 'Terms of Service', href: '#' },
-          { text: 'Cookie Policy', href: '#' },
-          { text: 'Licensing', href: '#' }
+          { text: 'Newsletter', href: '#newsletter-section' },
+          { text: 'Commission Art', href: '#custom-artworks-section' },
+          { text: 'Featured Artworks', href: '#featured-section' }
         ]
       }
     ],
     social: [
-      { name: 'Instagram', href: '#', icon: 'instagram' },
-      { name: 'Pinterest', href: '#', icon: 'pinterest' },
-      { name: 'YouTube', href: '#', icon: 'youtube' },
-      { name: 'Discord', href: '#', icon: 'discord' }
+      { name: 'Instagram', href: 'https://instagram.com/drawmadoo', icon: 'instagram' },
+      { name: 'Pinterest', href: 'https://pinterest.com/drawmadoo', icon: 'pinterest' },
+      { name: 'YouTube', href: 'https://youtube.com/@drawmadoo', icon: 'youtube' },
+      { name: 'Discord', href: 'https://discord.com', icon: 'discord' }
     ],
-    copyright: '© 2024 Drawmadoo. All rights reserved.',
+    copyright: '© 2026 Drawmadoo. All rights reserved.',
     badges: ['Secure Payments', 'Authenticity Guaranteed', 'Free Returns']
   },
 
   /* ── Search ── */
   search: {
-    recentSearches: ['watercolor landscape', 'abstract art', 'portrait', 'digital fantasy', 'oil painting'],
+    recentSearches: ['watercolor landscape', 'abstract art', 'digital fantasy', 'oil painting'],
     trendingTags: ['sunset', 'portrait', 'minimalist', 'nature', 'heritage', 'abstract', 'anime', 'traditional'],
     filters: {
       medium: ['Oil', 'Watercolor', 'Acrylic', 'Digital', 'Ink', 'Pastel', 'Mixed Media', 'Charcoal', 'Pencil'],
@@ -181,10 +179,10 @@ const DrawmadooData = {
     links: [
       { text: 'Explore', href: 'explore.html' },
       { text: 'Virtual Exhibition', href: 'exhibition.html', badge: '3D' },
-      { text: 'Collections', href: '#collections' },
-      { text: 'Artists', href: '#artists' },
-      { text: 'Custom Art', href: '#custom' },
-      { text: 'About', href: '#about' }
+      { text: 'Categories', href: '#categories-section' },
+      { text: 'Artists', href: '#artists-section' },
+      { text: 'Custom Art', href: '#custom-artworks-section' },
+      { text: 'About', href: '#why-section' }
     ]
   }
 };
@@ -201,10 +199,11 @@ function syncDrawmadooDataWithDB() {
   // Dynamic Nav
   DrawmadooData.nav.links = [
     { text: 'Explore', href: 'explore.html' },
-    { text: 'Collections', href: '#collections' },
-    { text: 'Artists', href: '#artists' },
-    { text: 'Custom Art', href: '#custom' },
-    { text: 'About', href: '#about' }
+    { text: 'Virtual Exhibition', href: 'exhibition.html', badge: '3D' },
+    { text: 'Categories', href: '#categories-section' },
+    { text: 'Artists', href: '#artists-section' },
+    { text: 'Custom Art', href: '#custom-artworks-section' },
+    { text: 'About', href: '#why-section' }
   ];
 
   // Dynamic Hero from configured artwork pointer

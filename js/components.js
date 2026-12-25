@@ -151,12 +151,13 @@
   function CollectionCard(col) {
     const img = col.coverImage || col.image || 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600&q=80';
     const count = col.artworkCount || (col.artworkIds ? col.artworkIds.length : 96);
+    const label = count === 1 ? 'artwork' : 'artworks';
     return `
       <div class="popular-collection-card" onclick="window.DrawmadooComponents.filterByCollection('${col.name}')">
         <img src="${img}" alt="${col.name}" loading="lazy" class="popular-collection-img">
         <div class="popular-collection-overlay">
           <h4 class="popular-collection-title">${col.name}</h4>
-          <span class="popular-collection-count">${count} artworks</span>
+          <span class="popular-collection-count">${count} ${label}</span>
         </div>
       </div>
     `;

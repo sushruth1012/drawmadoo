@@ -144,6 +144,8 @@
       }
       if (passwordGroup) {
         passwordGroup.style.display = 'none';
+        const pwInput = document.getElementById('applicant-password');
+        if (pwInput) pwInput.removeAttribute('required');
       }
       if (loggedInNotice) {
         loggedInNotice.style.display = 'flex';

@@ -86,14 +86,14 @@ const DEFAULT_DATABASE = {
     { id: 'cat-modern', name: 'Modern', icon: '📐', image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=200&q=80' },
     { id: 'cat-fantasy', name: 'Fantasy', icon: '✨', image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=200&q=80' },
     { id: 'cat-anime', name: 'Anime', icon: '🌸', image: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=200&q=80' },
-    { id: 'cat-nature', name: 'Nature', icon: '🌿', image: 'https://images.unsplash.com/photo-1511497584788-87676104235f?w=200&q=80' },
+    { id: 'cat-nature', name: 'Nature', icon: '🌿', image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=200&q=80' },
     { id: 'cat-architecture', name: 'Architecture', icon: '🏰', image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=200&q=80' },
     { id: 'cat-spiritual', name: 'Spiritual', icon: '🕉️', image: 'https://images.unsplash.com/photo-1563089145-599997674d42?w=200&q=80' },
     { id: 'cat-wildlife', name: 'Wildlife', icon: '🦌', image: 'https://images.unsplash.com/photo-1484406566174-9da000fda645?w=200&q=80' },
     { id: 'cat-watercolor', name: 'Watercolor', icon: '💧', image: 'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=200&q=80' },
     { id: 'cat-oil', name: 'Oil Painting', icon: '🖌️', image: 'https://images.unsplash.com/photo-1578926375605-eaf7559b1458?w=200&q=80' },
     { id: 'cat-ink', name: 'Ink', icon: '✒️', image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=200&q=80' },
-    { id: 'cat-pencil', name: 'Pencil', icon: '✏️', image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=200&q=80' },
+    { id: 'cat-pencil', name: 'Sketches', icon: '✏️', image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=200&q=80' },
     { id: 'cat-digital', name: 'Digital Art', icon: '💻', image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=200&q=80' },
     { id: 'cat-mixed', name: 'Mixed Media', icon: '🎭', image: 'https://images.unsplash.com/photo-1579783901586-d88db74b4fe4?w=200&q=80' }
   ],
@@ -169,6 +169,18 @@ class DrawmadooDatabaseEngine {
           // Filter out legacy placeholders if any
           parsed.artworks = parsed.artworks.filter(a => !a.isPlaceholder && !String(a.id).startsWith('art-1'));
           parsed.artists = (parsed.artists || []).filter(a => !a.isPlaceholder && !String(a.id).startsWith('art-'));
+          // Patch broken Unsplash Nature URL & Pencil/Sketches name in cached DB
+          if (Array.isArray(parsed.categories)) {
+            parsed.categories = parsed.categories.map(c => {
+              if (c.image && c.image.includes('photo-1511497584788-87676104235f')) {
+                return { ...c, image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=200&q=80' };
+              }
+              if (c.id === 'cat-pencil' && c.name === 'Pencil') {
+                return { ...c, name: 'Sketches' };
+              }
+              return c;
+            });
+          }
           return parsed;
         }
       }
@@ -271,13 +283,17 @@ class DrawmadooDatabaseEngine {
     try {
       const baseUrl = config.url.replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
       const endpoint = `${baseUrl}/rest/v1/${config.table || 'artworks'}?select=*&order=created_at.desc`;
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 4500) : null;
       const res = await fetch(endpoint, {
         headers: {
           'apikey': config.anonKey,
           'Authorization': `Bearer ${config.anonKey}`,
           'Content-Type': 'application/json'
-        }
+        },
+        signal: controller ? controller.signal : undefined
       });
+      if (timeoutId) clearTimeout(timeoutId);
       if (!res.ok) throw new Error(`Supabase error HTTP ${res.status}`);
       const data = await res.json();
       if (Array.isArray(data) && data.length > 0) {

@@ -177,6 +177,9 @@
   --color-text-secondary: #C8BFB5;
   --color-text-muted:     #9E9387;
   --color-text-inverse:   #2C2723;
+  --color-primary:        #C9A46A;       /* Gold accent readable on dark surfaces */
+  --color-primary-light:  #DEC08F;
+  --color-primary-dark:   #A56A3A;
 
   --color-border:         rgba(247, 244, 238, 0.10);
   --color-border-strong:  rgba(247, 244, 238, 0.18);

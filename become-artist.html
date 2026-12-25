@@ -29,7 +29,7 @@
     <div class="container navbar-inner" style="display: flex; align-items: center; justify-content: space-between; max-width: 1400px; margin: 0 auto; padding: 0 1.5rem;">
       
       <!-- Brand Logo -->
-      <a href="index.html" class="navbar-logo" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+      <a href="index.html" class="navbar-logo" style="text-decoration: none; display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
         <svg width="34" height="34" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="border-radius: 50%; box-shadow: 0 4px 12px rgba(44, 39, 35, 0.12);">
           <defs>
             <radialGradient id="artNavTeal" cx="32%" cy="32%" r="48%"><stop offset="0%" stop-color="#168EB5"/><stop offset="100%" stop-color="#0F6F8E"/></radialGradient>
@@ -60,26 +60,44 @@
       </a>
 
       <!-- Desktop Links -->
-      <nav class="navbar-links" style="display: flex; gap: 2rem; align-items: center;">
-        <a href="index.html" style="color: #6F665F; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s ease;">Home</a>
-        <a href="explore.html" style="color: #6F665F; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s ease;">Explore Gallery</a>
-        <a href="exhibition.html" style="color: #6F665F; text-decoration: none; font-size: 0.95rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
+      <nav class="navbar-links artist-desktop-nav" style="display: flex; gap: 1.5rem; align-items: center;">
+        <a href="index.html" style="color: #6F665F; text-decoration: none; font-size: 0.92rem; font-weight: 500; white-space: nowrap; transition: color 0.2s ease;">Home</a>
+        <a href="explore.html" style="color: #6F665F; text-decoration: none; font-size: 0.92rem; font-weight: 500; white-space: nowrap; transition: color 0.2s ease;">Explore Gallery</a>
+        <a href="exhibition.html" style="color: #6F665F; text-decoration: none; font-size: 0.92rem; font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;">
           Virtual Exhibition
           <span style="font-size: 9px; padding: 2px 7px; border-radius: 999px; background: #C9A46A; color: #FFFFFF; font-weight: 700; letter-spacing: 0.05em;">3D</span>
         </a>
-        <a href="index.html#custom-artworks-section" style="color: #6F665F; text-decoration: none; font-size: 0.95rem; font-weight: 500;">Custom Artworks</a>
-        <span style="color: #C9A46A; font-weight: 600; font-size: 0.95rem; border-bottom: 2px solid #C9A46A; padding-bottom: 2px;">Artist Portal</span>
+        <a href="index.html#custom-artworks-section" style="color: #6F665F; text-decoration: none; font-size: 0.92rem; font-weight: 500; white-space: nowrap;">Custom Artworks</a>
+        <span style="color: #C9A46A; font-weight: 600; font-size: 0.92rem; white-space: nowrap; border-bottom: 2px solid #C9A46A; padding-bottom: 2px;">Artist Portal</span>
       </nav>
 
       <!-- Right Navigation Actions -->
-      <div style="display: flex; align-items: center; gap: 1rem;">
-        <a href="explore.html" class="btn-subtle" style="text-decoration: none; font-size: 0.88rem; color: #2C2723; font-weight: 600; padding: 8px 18px; border-radius: 9999px; border: 1px solid rgba(201, 164, 106, 0.35); background: #FFFFFF; transition: all 0.25s ease;">
+      <div class="artist-nav-actions" style="display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0;">
+        <a href="explore.html" class="btn-subtle artist-desktop-cta" style="text-decoration: none; font-size: 0.88rem; color: #2C2723; font-weight: 600; padding: 8px 18px; border-radius: 9999px; border: 1px solid rgba(201, 164, 106, 0.35); background: #FFFFFF; white-space: nowrap; transition: all 0.25s ease;">
           Browse Collection
         </a>
+        <button type="button" class="artist-mobile-menu-btn" id="artist-mobile-menu-btn" aria-label="Open menu" onclick="document.getElementById('artist-mobile-drawer').classList.add('open'); document.body.style.overflow='hidden';">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
 
     </div>
   </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="artist-mobile-drawer" class="artist-mobile-drawer" role="dialog" aria-label="Mobile navigation">
+    <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:1rem; border-bottom:1px solid #E7DED2;">
+      <span style="font-family:var(--font-heading); font-size:1.5rem; font-weight:600; color:#2C2723;">Drawmadoo</span>
+      <button type="button" aria-label="Close menu" onclick="document.getElementById('artist-mobile-drawer').classList.remove('open'); document.body.style.overflow='';" style="background:none; border:1px solid #E7DED2; border-radius:50%; width:36px; height:36px; cursor:pointer; color:#2C2723;">✕</button>
+    </div>
+    <nav style="display:flex; flex-direction:column; gap:1rem; margin-top:1.25rem;">
+      <a href="index.html" style="font-family:var(--font-heading); font-size:1.45rem; color:#2C2723; text-decoration:none; border-bottom:1px solid #E7DED2; padding-bottom:0.6rem;">Home</a>
+      <a href="explore.html" style="font-family:var(--font-heading); font-size:1.45rem; color:#2C2723; text-decoration:none; border-bottom:1px solid #E7DED2; padding-bottom:0.6rem;">Explore Gallery</a>
+      <a href="exhibition.html" style="font-family:var(--font-heading); font-size:1.45rem; color:#2C2723; text-decoration:none; border-bottom:1px solid #E7DED2; padding-bottom:0.6rem;">Virtual Exhibition (3D)</a>
+      <a href="index.html#custom-artworks-section" style="font-family:var(--font-heading); font-size:1.45rem; color:#2C2723; text-decoration:none; border-bottom:1px solid #E7DED2; padding-bottom:0.6rem;">Custom Artworks</a>
+      <a href="become-artist.html" style="font-family:var(--font-heading); font-size:1.45rem; color:#C9A46A; text-decoration:none; font-weight:600; border-bottom:1px solid #E7DED2; padding-bottom:0.6rem;">Become an Artist</a>
+    </nav>
+  </div>
 
   <!-- ═══════════ Main Atelier Application Container ═══════════ -->
   <main class="container" style="max-width: 1140px; margin: 0 auto; padding: 0 1.5rem;">
@@ -201,7 +219,7 @@
 
         <div class="artist-field-group" id="password-field-group">
           <label class="artist-field-label" for="applicant-password">Set Account Password <span class="req">*</span></label>
-          <input type="password" id="applicant-password" class="artist-text-input" placeholder="At least 6 characters" minlength="6">
+          <input type="password" id="applicant-password" class="artist-text-input" placeholder="At least 6 characters" minlength="6" required>
           <p class="artist-field-hint">Used to securely access your artist dashboard once your portfolio is approved.</p>
           <div class="field-error-msg" id="applicant-password-error"></div>
         </div>
@@ -303,7 +321,7 @@
           <label class="artist-field-label">Artist Portrait or Atelier Photograph <span class="req">*</span></label>
           <p class="artist-field-hint" style="margin-bottom: 8px;">Upload a high-resolution portrait or photo working in your atelier studio (JPG, PNG, WebP up to 10MB).</p>
           
-          <div class="artist-upload-zone" id="artist-upload-zone" tabindex="0" role="button" aria-label="Upload artist portrait image">
+          <div class="artist-upload-zone" id="artist-upload-zone" tabindex="0" role="region" aria-label="Upload artist portrait image">
             <input type="file" id="artist-profile-photo" accept="image/jpeg,image/png,image/webp">
             
             <div id="upload-prompt-content">
@@ -320,7 +338,7 @@
 
             <!-- Uploaded File Preview Container -->
             <div class="upload-preview-container" id="upload-preview-container">
-              <img id="preview-thumb-img" class="preview-thumb" src="" alt="Selected artist photograph preview">
+              <img id="preview-thumb-img" class="preview-thumb" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Selected artist photograph preview">
               <div class="preview-meta">
                 <div class="preview-filename" id="preview-filename">photo.jpg</div>
                 <div class="preview-filesize" id="preview-filesize">2.4 MB</div>
